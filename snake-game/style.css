@@ -1,0 +1,207 @@
+/* ========== BASE STYLES ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #0a0a0a 100%);
+}
+
+/* ========== PARTICLES ========== */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: float 15s infinite;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ========== NEON EFFECTS ========== */
+.neon-title {
+    color: #ff0040;
+    text-shadow: 
+        0 0 5px #ff0040,
+        0 0 10px #ff0040,
+        0 0 20px #ff0040,
+        0 0 40px #ff0040;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { text-shadow: 0 0 5px #ff0040, 0 0 10px #ff0040, 0 0 20px #ff0040; }
+    50% { text-shadow: 0 0 10px #ff0040, 0 0 20px #ff0040, 0 0 40px #ff0040, 0 0 60px #ff0040; }
+}
+
+.glow-text {
+    text-shadow: 0 0 10px currentColor;
+}
+
+.neon-green {
+    text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+}
+
+.neon-yellow {
+    text-shadow: 0 0 10px #ffff00, 0 0 20px #ffff00;
+}
+
+.neon-red {
+    color: #ff0040;
+    text-shadow: 0 0 10px #ff0040, 0 0 20px #ff0040, 0 0 40px #ff0040;
+}
+
+/* ========== SCORE BOX ========== */
+.score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.5rem 1.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 0, 64, 0.3);
+}
+
+/* ========== CANVAS WRAPPER ========== */
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.game-canvas {
+    width: 100%;
+    height: 100%;
+    border: 3px solid #ff0040;
+    border-radius: 10px;
+    box-shadow: 
+        0 0 10px #ff0040,
+        0 0 20px rgba(255, 0, 64, 0.5),
+        inset 0 0 30px rgba(255, 0, 64, 0.1);
+    background: #0a0a0a;
+}
+
+/* ========== OVERLAYS ========== */
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.game-overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 2rem;
+}
+
+/* ========== NEON BUTTON ========== */
+.neon-btn {
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #00ffff;
+    background: transparent;
+    border: 2px solid #00ffff;
+    border-radius: 50px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.neon-btn:hover {
+    background: #00ffff;
+    color: #000;
+    box-shadow: 
+        0 0 20px #00ffff,
+        0 0 40px #00ffff,
+        0 0 60px #00ffff;
+    transform: scale(1.05);
+}
+
+.neon-btn:active {
+    transform: scale(0.95);
+}
+
+/* ========== MOBILE CONTROLS ========== */
+.mobile-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-row {
+    display: flex;
+    gap: 8px;
+}
+
+.control-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    background: rgba(255, 0, 64, 0.2);
+    border: 2px solid #ff0040;
+    border-radius: 12px;
+    color: #ff0040;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.control-btn:active {
+    background: #ff0040;
+    color: #000;
+    transform: scale(0.9);
+    box-shadow: 0 0 20px #ff0040;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+    .neon-title {
+        font-size: 1.5rem;
+    }
+    
+    .score-box span:last-child {
+        font-size: 1.5rem;
+    }
+    
+    .control-btn {
+        width: 55px;
+        height: 55px;
+    }
+}

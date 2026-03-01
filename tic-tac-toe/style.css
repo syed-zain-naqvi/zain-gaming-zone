@@ -1,0 +1,215 @@
+/* ========================================
+   Zain Gaming Zone - Tic Tac Toe Styles
+   Theme: Black & Red with Neon Accents
+======================================== */
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(145deg, #0a0a0a 0%, #1a0a0a 50%, #0a0a0a 100%);
+    min-height: 100vh;
+}
+
+/* Glow Effects */
+.glow-red {
+    text-shadow: 0 0 10px #ff1a1a, 0 0 20px #ff1a1a, 0 0 30px #ff1a1a;
+}
+
+.glow-cyan {
+    text-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff;
+}
+
+/* Game Cell Styles */
+.cell {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+    border: 2px solid #333;
+    border-radius: 12px;
+    font-size: 3rem;
+    font-weight: 900;
+    color: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (min-width: 768px) {
+    .cell {
+        width: 110px;
+        height: 110px;
+        font-size: 3.5rem;
+    }
+}
+
+.cell:hover:not(.taken) {
+    border-color: #ff1a1a;
+    box-shadow: 0 0 15px rgba(255, 26, 26, 0.4);
+    transform: scale(1.02);
+}
+
+.cell:active:not(.taken) {
+    transform: scale(0.98);
+}
+
+/* Player X Style */
+.cell.x {
+    color: #ff1a1a;
+    text-shadow: 0 0 15px #ff1a1a, 0 0 25px #ff1a1a;
+    border-color: #ff1a1a;
+}
+
+/* Player O Style */
+.cell.o {
+    color: #00f5ff;
+    text-shadow: 0 0 15px #00f5ff, 0 0 25px #00f5ff;
+    border-color: #00f5ff;
+}
+
+/* Winning Cell Highlight */
+.cell.winner {
+    animation: winPulse 0.6s ease-in-out infinite alternate;
+    background: linear-gradient(145deg, #2a1a1a, #1a0f0f);
+}
+
+@keyframes winPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 20px currentColor;
+    }
+    100% {
+        transform: scale(1.05);
+        box-shadow: 0 0 35px currentColor, 0 0 50px currentColor;
+    }
+}
+
+/* Taken Cell */
+.cell.taken {
+    cursor: not-allowed;
+}
+
+/* Score Cards */
+.score-card {
+    min-width: 80px;
+    transition: all 0.3s ease;
+}
+
+.score-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Status Message Animation */
+#statusMessage p {
+    transition: all 0.3s ease;
+}
+
+#statusMessage p.show {
+    opacity: 1;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Win Message */
+.win-message {
+    color: #4ade80;
+    text-shadow: 0 0 10px #4ade80;
+}
+
+.tie-message {
+    color: #fbbf24;
+    text-shadow: 0 0 10px #fbbf24;
+}
+
+/* Turn Display */
+#turnDisplay {
+    transition: all 0.2s ease;
+}
+
+#turnDisplay.x-turn {
+    color: #ff1a1a;
+    text-shadow: 0 0 15px #ff1a1a;
+}
+
+#turnDisplay.o-turn {
+    color: #00f5ff;
+    text-shadow: 0 0 15px #00f5ff;
+}
+
+/* Buttons */
+.btn-restart {
+    box-shadow: 0 4px 15px rgba(255, 26, 26, 0.3);
+}
+
+.btn-restart:hover {
+    box-shadow: 0 6px 25px rgba(255, 26, 26, 0.5);
+}
+
+/* Cell Entry Animation */
+.cell.pop {
+    animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Subtle Background Pattern */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 50% 50%, rgba(255, 26, 26, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Game Board Shadow */
+#gameBoard {
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+}
+
+/* Focus Styles for Accessibility */
+.cell:focus {
+    outline: 2px solid #ff1a1a;
+    outline-offset: 2px;
+}
+
+button:focus {
+    outline: 2px solid #ff1a1a;
+    outline-offset: 2px;
+}
+
+/* Selection Color */
+::selection {
+    background: #ff1a1a;
+    color: white;
+}

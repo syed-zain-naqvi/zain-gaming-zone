@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game | Zain Gaming Zone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-black flex flex-col items-center justify-center p-4 overflow-hidden">
+    
+    <!-- Animated Background -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Main Container -->
+    <div class="game-container relative z-10 w-full max-w-lg">
+        
+        <!-- Header -->
+        <header class="text-center mb-4">
+            <h1 class="text-3xl md:text-5xl font-bold neon-title tracking-wider">
+                🎮 SNAKE GAME
+            </h1>
+            <p class="text-cyan-400 text-sm md:text-base mt-2 tracking-widest glow-text">
+                ⚡ Zain Gaming Zone Powered ⚡
+            </p>
+        </header>
+
+        <!-- Score Board -->
+        <div class="flex justify-between items-center mb-4 px-2">
+            <div class="score-box">
+                <span class="text-gray-400 text-xs">SCORE</span>
+                <span id="score" class="text-2xl md:text-3xl font-bold text-green-400 neon-green">0</span>
+            </div>
+            <div class="score-box">
+                <span class="text-gray-400 text-xs">HIGH SCORE</span>
+                <span id="highscore" class="text-2xl md:text-3xl font-bold text-yellow-400 neon-yellow">0</span>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <div class="canvas-wrapper relative">
+            <canvas id="gameCanvas" class="game-canvas"></canvas>
+            
+            <!-- Game Over Overlay -->
+            <div id="gameOver" class="game-overlay hidden">
+                <div class="overlay-content">
+                    <h2 class="text-4xl md:text-5xl font-bold neon-red mb-4">GAME OVER</h2>
+                    <p class="text-xl text-gray-300 mb-2">Your Score: <span id="finalScore" class="text-green-400">0</span></p>
+                    <button id="restartBtn" class="neon-btn mt-4">
+                        🔄 PLAY AGAIN
+                    </button>
+                </div>
+            </div>
+
+            <!-- Start Screen -->
+            <div id="startScreen" class="game-overlay">
+                <div class="overlay-content">
+                    <h2 class="text-3xl md:text-4xl font-bold neon-title mb-4">🐍 READY?</h2>
+                    <p class="text-gray-400 text-sm mb-4">Use Arrow Keys or WASD</p>
+                    <button id="startBtn" class="neon-btn">
+                        ▶ START GAME
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls mt-4 md:hidden">
+            <div class="control-row">
+                <button class="control-btn" data-dir="up">▲</button>
+            </div>
+            <div class="control-row">
+                <button class="control-btn" data-dir="left">◀</button>
+                <button class="control-btn" data-dir="down">▼</button>
+                <button class="control-btn" data-dir="right">▶</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-6">
+            <p class="text-gray-600 text-xs">
+                © 2026 <span class="text-red-500">Zain Gaming Zone</span> | All Rights Reserved
+            </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

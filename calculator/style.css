@@ -1,0 +1,84 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* dark gradient */
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.calculator {
+    width: 340px;
+    background: #1e1e2f;
+    padding: 25px;
+    border-radius: 35px;
+    box-shadow: 0 0 50px rgba(106,0,255,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#display {
+    width: 100%;
+    height: 70px;
+    font-size: 34px;
+    margin-bottom: 20px;
+    text-align: right;
+    padding-right: 20px;
+    border-radius: 20px;
+    border: none;
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    color: #fff;
+    box-shadow: inset 0 0 15px #6a0dad;
+}
+
+.buttons {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 12px;
+}
+
+button {
+    width: 100%;
+    height: 70px;
+    font-size: 26px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    color: #fff;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+}
+
+/* Numbers = gradient purple/blue */
+button:nth-child(1), button:nth-child(2), button:nth-child(3),
+button:nth-child(5), button:nth-child(6), button:nth-child(7),
+button:nth-child(9), button:nth-child(10), button:nth-child(11),
+button:nth-child(13), button:nth-child(14) {
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+/* Operators = gradient orange/yellow */
+button:nth-child(4), button:nth-child(8), button:nth-child(12),
+button:nth-child(16) {
+    background: linear-gradient(135deg, #f7971e, #ffd200);
+}
+
+/* Special buttons C and Backspace = gradient red/pink */
+button:nth-child(17), button:nth-child(18) {
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+/* Equal button = gradient green neon */
+button:nth-child(15) {
+    background: linear-gradient(135deg, #00ff88, #00ffaa);
+    box-shadow: 0 0 15px #00ffaa, 0 0 30px #00ffaa;
+}
+
+/* Hover effects */
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #fff, 0 0 40px #fff;
+}
